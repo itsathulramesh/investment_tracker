@@ -1,0 +1,82 @@
+Software Requirements Specification (SRS)
+=========================================
+Project: Investment Tracker App
+Level: Medium
+Platform: Flutter (Learning focus: Riverpod & State Management)
+
+1. Introduction
+---------------
+The Investment Tracker app helps users manage and monitor their investments, such as stocks, mutual funds, crypto, and gold. 
+The main purpose of this app is to provide users with a portfolio overview, track asset performance, and practice Flutter's 
+state management using Riverpod.
+
+2. Goals and Objectives
+------------------------
+- Provide a clean and simple interface for adding, updating, and deleting investments.
+- Track investment details such as name, type, quantity, buy price, and current price.
+- Calculate profit/loss and total portfolio value dynamically.
+- Enable category-wise view of investments (e.g., Stocks, Crypto, Mutual Funds, Gold).
+- Provide simple charts for visualization of portfolio distribution and growth.
+- Ensure offline persistence using local storage (SQLite or Hive).
+
+3. Functional Requirements
+---------------------------
+- User can add an investment with:
+  - Asset Name
+  - Asset Type (Stock, Crypto, Gold, Mutual Fund, Other)
+  - Quantity/Units
+  - Buy Price
+  - Current Price (optional/manual entry)
+  - Date of Purchase
+
+- User can edit or delete any investment.
+
+- Dashboard displays:
+  - Total Portfolio Value
+  - Total Invested Amount
+  - Current Value
+  - Profit/Loss (absolute and percentage)
+
+- Category-wise filter for viewing assets.
+
+- Pie Chart to show portfolio distribution by type.
+
+- Line/Bar Chart to show investment growth over time.
+
+- Data persistence (Hive/SQLite).
+
+4. Non-Functional Requirements
+-------------------------------
+- Intuitive and responsive UI (Material Design + Flutter widgets).
+- Data consistency ensured with Riverpod state management.
+- Offline-first (sync with APIs optional in later version).
+- Performance optimized for up to 500 investment records.
+
+5. Future Scope (Optional Extensions)
+--------------------------------------
+- API integration for live stock/crypto prices.
+- Export/Import investment data (CSV/Excel).
+- Authentication for multi-user support.
+- Cloud sync (Firebase).
+
+6. Technology Stack
+--------------------
+- Frontend: Flutter (Dart)
+- State Management: Riverpod
+- Local Storage: Hive / SQLite
+- Charts: fl_chart package
+
+7. User Stories
+----------------
+- As a user, I want to add my stock investments so that I can track them in one place.
+- As a user, I want to see my total profit/loss so that I know my portfolio performance.
+- As a user, I want to categorize investments by type so I can analyze diversification.
+- As a user, I want to view charts so I can visualize my portfolio data easily.
+
+8. Constraints
+---------------
+- Mobile-only (Android/iOS) for this version.
+- No authentication required in the first version.
+- All data stored locally.
+
+--- END OF DOCUMENT ---
