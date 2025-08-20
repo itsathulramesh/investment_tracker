@@ -2,62 +2,78 @@ Software Requirements Specification (SRS)
 =========================================
 Project: Investment Tracker App
 Level: Medium
-Platform: Flutter (Learning focus: Riverpod & State Management)
+Platform: Flutter (Focus: Riverpod & State Management)
 
 1. Introduction
 ---------------
-The Investment Tracker app helps users manage and monitor their investments, such as stocks, mutual funds, crypto, and gold. 
-The main purpose of this app is to provide users with a portfolio overview, track asset performance, and practice Flutter's 
-state management using Riverpod.
+The Investment Tracker app enables users to record and manage their investments such as stocks, mutual funds, crypto, and gold. 
+Its primary purpose is to give users a clear overview of their portfolio, track investments over time, and practice Flutter’s 
+state management (Riverpod). The app follows a local-first approach with an optional backup/restore feature via email for 
+data safety.
 
 2. Goals and Objectives
 ------------------------
-- Provide a clean and simple interface for adding, updating, and deleting investments.
-- Track investment details such as name, type, quantity, buy price, and current price.
-- Calculate profit/loss and total portfolio value dynamically.
-- Enable category-wise view of investments (e.g., Stocks, Crypto, Mutual Funds, Gold).
-- Provide simple charts for visualization of portfolio distribution and growth.
-- Ensure offline persistence using local storage (SQLite or Hive).
+- Provide a clean and simple UI for adding, updating, and deleting investments.
+- Track essential details: name, type, quantity, buy price, and current value.
+- Calculate totals such as invested amount, current portfolio value, and profit/loss.
+- Organize assets by category (Stocks, Crypto, Gold, Mutual Funds, Others).
+- Provide simple visualization (pie chart for distribution, optional growth chart).
+- Ensure offline persistence using local storage (Hive or SQLite).
+- Allow backup and restore through email for easy migration or recovery.
 
 3. Functional Requirements
 ---------------------------
-- User can add an investment with:
+
+3.1 Investment Management
+--------------------------
+- Add investment with:
   - Asset Name
   - Asset Type (Stock, Crypto, Gold, Mutual Fund, Other)
   - Quantity/Units
   - Buy Price
-  - Current Price (optional/manual entry)
+  - Current Price (manual entry, optional)
   - Date of Purchase
 
-- User can edit or delete any investment.
+- Edit or delete existing investments.
 
-- Dashboard displays:
+- Dashboard must show:
   - Total Portfolio Value
   - Total Invested Amount
   - Current Value
   - Profit/Loss (absolute and percentage)
 
-- Category-wise filter for viewing assets.
+- Category-wise filter for quick analysis.
 
-- Pie Chart to show portfolio distribution by type.
+- Pie Chart: Portfolio distribution by type.
 
-- Line/Bar Chart to show investment growth over time.
+- Optional Chart: Growth over time (manual entry-based).
 
-- Data persistence (Hive/SQLite).
+- All data persisted locally using Hive/SQLite.
+
+3.2 Backup & Restore
+---------------------
+- Export all investments to a JSON/CSV file.
+- Backup file can be sent to the user’s email (via backend service).
+- On new installation:
+  - Option 1: Start fresh.
+  - Option 2: Restore from backup (via email/import file).
+- Imported data overwrites current local database.
 
 4. Non-Functional Requirements
 -------------------------------
-- Intuitive and responsive UI (Material Design + Flutter widgets).
-- Data consistency ensured with Riverpod state management.
-- Offline-first (sync with APIs optional in later version).
-- Performance optimized for up to 500 investment records.
+- Clean and responsive Material UI.
+- State consistency with Riverpod.
+- Works offline-first (internet needed only for backup/restore).
+- Performance optimized for up to 500 investments.
+- Secure backup files (optional: encryption).
 
-5. Future Scope (Optional Extensions)
---------------------------------------
+5. Future Scope (Optional)
+---------------------------
 - API integration for live stock/crypto prices.
-- Export/Import investment data (CSV/Excel).
-- Authentication for multi-user support.
-- Cloud sync (Firebase).
+- Cloud sync with Firebase/Drive/Dropbox.
+- Multi-user authentication.
+- Advanced analytics & visualizations.
+- Notifications for updates/reminders.
 
 6. Technology Stack
 --------------------
@@ -65,18 +81,19 @@ state management using Riverpod.
 - State Management: Riverpod
 - Local Storage: Hive / SQLite
 - Charts: fl_chart package
+- Backup/Email: Backend service (Node.js / Firebase Functions / SendGrid API)
 
 7. User Stories
 ----------------
-- As a user, I want to add my stock investments so that I can track them in one place.
-- As a user, I want to see my total profit/loss so that I know my portfolio performance.
-- As a user, I want to categorize investments by type so I can analyze diversification.
-- As a user, I want to view charts so I can visualize my portfolio data easily.
+- As a user, I want to add my investments so I can track them in one place.
+- As a user, I want to view my total profit/loss to monitor performance.
+- As a user, I want to categorize investments to analyze diversification.
+- As a user, I want to see visual charts for a quick overview.
+- As a user, I want to back up my data via email so I can restore it later.
 
 8. Constraints
 ---------------
-- Mobile-only (Android/iOS) for this version.
-- No authentication required in the first version.
-- All data stored locally.
-
---- END OF DOCUMENT ---
+- Platform: Android/iOS (mobile-only).
+- No user login (single-user, offline-first).
+- Data stored locally by default.
+- Backup/restore requires internet connectivity.
