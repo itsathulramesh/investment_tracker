@@ -39,7 +39,7 @@ class SplashScreen extends StatelessWidget {
   }
 
   Future navigate(ctx) async {
-    await Future.delayed(const Duration(seconds: 5));
+    await Future.delayed(const Duration(seconds: 4));
     Navigator.of(
       ctx,
     ).pushReplacement(MaterialPageRoute(builder: (ctx) => const HomeScreen()));

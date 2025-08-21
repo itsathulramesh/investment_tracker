@@ -14,7 +14,7 @@ class HighlightCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [BankingColors.primaryGreen, BankingColors.accentTeal],
+            colors: [BankingColors.primaryBlue, BankingColors.accentBlue],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

@@ -8,16 +8,16 @@ Platform: Flutter (Focus: Riverpod & State Management)
 ---------------
 The Investment Tracker app enables users to record and manage their investments such as stocks, mutual funds, crypto, and gold. 
 Its primary purpose is to give users a clear overview of their portfolio, track investments over time, and practice Flutter’s 
-state management (Riverpod). The app follows a local-first approach with an optional backup/restore feature via email for 
-data safety.
+state management (Riverpod). The app follows a local-first approach with integrated real-time market data for assets 
+(Stocks, Mutual Funds, Crypto, Gold) and an optional backup/restore feature via email for data safety.
 
 2. Goals and Objectives
 ------------------------
 - Provide a clean and simple UI for adding, updating, and deleting investments.
-- Track essential details: name, type, quantity, buy price, and current value.
+- Track essential details: name, type, quantity, buy price, and current value (auto-fetched with manual override).
 - Calculate totals such as invested amount, current portfolio value, and profit/loss.
 - Organize assets by category (Stocks, Crypto, Gold, Mutual Funds, Others).
-- Provide simple visualization (pie chart for distribution, optional growth chart).
+- Provide simple visualization (pie chart for distribution, growth chart with market updates).
 - Ensure offline persistence using local storage (Hive or SQLite).
 - Allow backup and restore through email for easy migration or recovery.
 
@@ -31,22 +31,22 @@ data safety.
   - Asset Type (Stock, Crypto, Gold, Mutual Fund, Other)
   - Quantity/Units
   - Buy Price
-  - Current Price (manual entry, optional)
+  - Current Price (fetched from API, editable manually)
   - Date of Purchase
 
 - Edit or delete existing investments.
 
 - Dashboard must show:
-  - Total Portfolio Value
+  - Total Portfolio Value (live updates from APIs)
   - Total Invested Amount
   - Current Value
-  - Profit/Loss (absolute and percentage)
+  - Profit/Loss (absolute and percentage, auto-updated)
 
 - Category-wise filter for quick analysis.
 
 - Pie Chart: Portfolio distribution by type.
 
-- Optional Chart: Growth over time (manual entry-based).
+- Growth Chart: Portfolio performance over time (based on API price history).
 
 - All data persisted locally using Hive/SQLite.
 
@@ -63,13 +63,12 @@ data safety.
 -------------------------------
 - Clean and responsive Material UI.
 - State consistency with Riverpod.
-- Works offline-first (internet needed only for backup/restore).
+- Works offline-first (internet needed only for price fetch and backup/restore).
 - Performance optimized for up to 500 investments.
 - Secure backup files (optional: encryption).
 
 5. Future Scope (Optional)
 ---------------------------
-- API integration for live stock/crypto prices.
 - Cloud sync with Firebase/Drive/Dropbox.
 - Multi-user authentication.
 - Advanced analytics & visualizations.
@@ -82,11 +81,12 @@ data safety.
 - Local Storage: Hive / SQLite
 - Charts: fl_chart package
 - Backup/Email: Backend service (Node.js / Firebase Functions / SendGrid API)
+- Real-Time Data: Market APIs (Stocks, Mutual Funds, Crypto, Gold)
 
 7. User Stories
 ----------------
 - As a user, I want to add my investments so I can track them in one place.
-- As a user, I want to view my total profit/loss to monitor performance.
+- As a user, I want to view my total profit/loss with real-time updates.
 - As a user, I want to categorize investments to analyze diversification.
 - As a user, I want to see visual charts for a quick overview.
 - As a user, I want to back up my data via email so I can restore it later.
@@ -96,4 +96,23 @@ data safety.
 - Platform: Android/iOS (mobile-only).
 - No user login (single-user, offline-first).
 - Data stored locally by default.
-- Backup/restore requires internet connectivity.
+- Backup/restore and real-time market data require internet connectivity.
+
+
+
+lib/
+ └─ models/
+     ├─ db/
+     │   ├─ investment.dart
+     │   ├─ user_investment.dart
+     │   └─ historical_price.dart
+     │
+     ├─ api/
+     │   ├─ stock_api_response.dart
+     │   ├─ crypto_api_response.dart
+     │   ├─ mf_api_response.dart
+     │   └─ gold_api_response.dart
+     │
+     └─ ui/
+         ├─ portfolio_summary.dart
+         └─ chart_data.dart

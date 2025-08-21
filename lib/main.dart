@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:investment_tracker/constants/colors.dart';
 import 'package:investment_tracker/screens/splash/splash_screen.dart';
 
 void main() {
